@@ -3,6 +3,14 @@
 Todas las versiones relevantes del proyecto se documentan en este archivo.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionamiento `MAYOR.MENOR.FIX`.
 
+## [0.3.0] - 2026-12-01
+
+### Agregado
+- Feature `purchase.feature` (`@purchase`): compra E2E de dos productos con validación del carrito, del subtotal del resumen y del mensaje *Thank you for your order!*; esquema de checkout con datos incompletos.
+- Tasks `AddProductsToCart`, `OpenCart`, `Checkout` (inicio y diligenciamiento de datos) y `FinishPurchase`.
+- Questions `ProductsInCart`, `OrderSubtotal`, `ConfirmationMessage`, `ProductPrices` y `CartBadge`.
+- UI `CartPage`, `CheckoutInformationPage`, `CheckoutOverviewPage`, `CheckoutCompletePage`; modelo `CustomerInformation` y `DataTableType` asociado.
+
 ## [0.2.0] - 2026-12-01
 
 ### Agregado

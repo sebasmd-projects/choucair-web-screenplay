@@ -22,6 +22,11 @@ public class InventoryPage {
             .locatedBy("//div[@data-test='inventory-item-name'][normalize-space()='{0}']"
                     + "/ancestor::div[@data-test='inventory-item']//button");
 
+    /** Precio del producto cuyo nombre se indica en {0}. */
+    public static final Target PRODUCT_PRICE = Target.the("precio del producto {0}")
+            .locatedBy("//div[@data-test='inventory-item-name'][normalize-space()='{0}']"
+                    + "/ancestor::div[@data-test='inventory-item']//div[@data-test='inventory-item-price']");
+
     private InventoryPage() {
     }
 }
