@@ -27,13 +27,32 @@ El tag `@smoke` marca los escenarios mínimos de cada flujo.
 | AssertJ / Hamcrest / SLF4J Simple | 3.27.3 / 3.0 / 2.0.17 |
 | Navegador | Google Chrome (el driver lo gestiona Selenium Manager) |
 
+## Dependencias
+
+Todas las dependencias de `build.gradle` se usan realmente (verificado por imports); ninguna es decorativa.
+
+| Dependencia | Propósito |
+|---|---|
+| `net.serenity-bdd:serenity-core` | Núcleo de Serenity: reportes, gestión del WebDriver y `serenity.conf` (`net.serenitybdd.core.pages`). |
+| `net.serenity-bdd:serenity-cucumber` | Integración con Cucumber: plugin `SerenityReporterParallel` que alimenta el reporte. |
+| `net.serenity-bdd:serenity-screenplay` | Patrón Screenplay: `Actor`, `Task`, `Question`, `OnStage`, `seeThat`. |
+| `net.serenity-bdd:serenity-screenplay-webdriver` | Interacciones web de Screenplay: `Click`, `Enter`, `Target`, `OnlineCast`, `BrowseTheWeb`. |
+| `net.serenity-bdd:serenity-ensure` | Aserciones fluidas `Ensure.that(...)` como acción de Screenplay (validación de la pantalla de login). |
+| `org.junit:junit-bom` | Alinea las versiones de los artefactos de JUnit Platform. |
+| `org.junit.platform:junit-platform-suite` | Permite el runner `@Suite` (`CucumberTestSuite`). |
+| `io.cucumber:cucumber-junit-platform-engine` | Motor de Cucumber sobre JUnit Platform; ejecuta los `.feature`. |
+| `org.assertj:assertj-core` | Aserciones sobre listas y montos en los step definitions (orden de precios, subtotal). |
+| `org.hamcrest:hamcrest` | Matchers (`equalTo`, `contains`, `containsString`) para `seeThat(...)`. |
+| `org.slf4j:slf4j-simple` | Binding de SLF4J; sin él Serenity imprime la advertencia *No SLF4J providers* y pierde sus logs. |
+| `org.junit.platform:junit-platform-launcher` (runtime) | Requerido por Gradle 9 para lanzar las pruebas con JUnit Platform. |
+
 ## Estructura del proyecto
 
 ```
 choucair-web-screenplay/
 ├── build.gradle / settings.gradle / gradle.properties
+├── serenity.properties               Solo el nombre del proyecto para el reporte (ver Configuración de Serenity)
 ├── gradlew / gradlew.bat / gradle/wrapper/
-├── serenity.properties
 ├── .github/workflows/ci.yml          Pipeline de GitHub Actions
 ├── .run/*.run.xml                    Configuraciones de IntelliJ (tareas Gradle)
 ├── docs/evidencias/                  Resumen de una ejecución de referencia
@@ -51,7 +70,7 @@ choucair-web-screenplay/
     │   └── utils/                    Constants, TestData, Prices
     └── resources/
         ├── features/                 authentication.feature, purchase.feature, cart.feature
-        ├── serenity.conf             Chrome, headless configurable, URL base y entornos
+        ├── serenity.conf             Configuración de Serenity: capturas, encoding, Chrome, headless, URL base y entornos
         ├── junit-platform.properties
         └── cucumber.properties
 ```
@@ -112,6 +131,10 @@ El filtro usa expresiones de tags de Cucumber mediante `-Dcucumber.filter.tags`:
 
 En Windows PowerShell conviene escribir el argumento entre comillas simples: `'-Dcucumber.filter.tags=@smoke'`.
 
+### Configuración de Serenity
+
+Toda la configuración está en `src/test/resources/serenity.conf` (`serenity.take.screenshots = AFTER_EACH_STEP`, encoding UTF-8, Chrome, headless y entornos). `serenity.properties` conserva **únicamente** `serenity.project.name`: se verificó que, sin ese archivo, la tarea `aggregate` del plugin de Gradle no muestra el nombre del proyecto en el reporte.
+
 ### Propiedades útiles
 
 | Propiedad | Descripción |
@@ -140,10 +163,23 @@ La tarea `aggregate` se ejecuta siempre después de `test`, incluso si algún es
 El workflow `.github/workflows/ci.yml` (GitHub Actions) se dispara con:
 
 - `push` y `pull_request` hacia `main`,
-- ejecución manual (`workflow_dispatch`),
+- ejecución manual (`workflow_dispatch`) con parámetros,
 - ejecución diaria programada (cron).
 
-Pasos: `actions/checkout@v4`, `actions/setup-java@v4` (Corretto 21), `gradle/actions/setup-gradle@v4`, `./gradlew clean test aggregate -Dheadless.mode=true`, resumen en `$GITHUB_STEP_SUMMARY` y publicación del reporte Serenity como artefacto `serenity-report` (`actions/upload-artifact@v4`, siempre).
+Pasos: checkout, Corretto 21, Gradle, **Información del ambiente** (`java -version`, `./gradlew --version`, `google-chrome --version`, `uname -a`), pruebas con `--no-daemon`, resumen en `$GITHUB_STEP_SUMMARY` y reporte como artefacto.
+
+### Ejecución manual con parámetros
+
+En GitHub: **Actions > CI > Run workflow** y completar:
+
+| Parámetro | Tipo | Por defecto | Descripción |
+|---|---|---|---|
+| `tags` | texto | vacío (todas) | Expresión de tags de Cucumber, p. ej. `@smoke`, `@purchase`, `@smoke and @cart`. Solo se pasa `-Dcucumber.filter.tags` si no está vacío. |
+| `headless` | booleano | `true` | Ejecuta Chrome sin interfaz gráfica. |
+
+En `push`, `pull_request` y la ejecución programada se corren todas las pruebas en modo headless.
+
+El reporte Serenity se publica siempre como artefacto `serenity-report` (`actions/upload-artifact@v4`).
 
 ## Versionamiento
 
@@ -166,6 +202,7 @@ y un tag anotado `vMAYOR.MENOR.FIX`. El detalle de cada versión está en [CHANG
 | 0.4.0 | Carrito: agregar, eliminar y ordenar productos |
 | 0.5.0 | Integración continua: workflow de GitHub Actions |
 | 1.0.0 | Entrega: README, configuraciones IntelliJ y evidencias |
+| 1.1.0 | Buenas prácticas: precondiciones `wasAbleTo`, dependencias documentadas, configuración única y pipeline parametrizado |
 
 ## Solución de problemas
 

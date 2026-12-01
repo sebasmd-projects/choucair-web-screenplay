@@ -22,12 +22,12 @@ public class LoginStepDefinitions {
 
     @Dado("que {actor} abre la página de inicio de sesión")
     public void abreLaPaginaDeInicioDeSesion(Actor actor) {
-        actor.attemptsTo(OpenTheApplication.onLoginPage());
+        actor.wasAbleTo(OpenTheApplication.onLoginPage());
     }
 
     @Dado("que {actor} inició sesión con el usuario {string}")
     public void inicioSesionConElUsuario(Actor actor, String usuario) {
-        actor.attemptsTo(
+        actor.wasAbleTo(
                 OpenTheApplication.onLoginPage(),
                 Login.with(TestData.validPasswordFor(usuario)));
     }

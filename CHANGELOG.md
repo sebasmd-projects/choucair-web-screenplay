@@ -3,6 +3,17 @@
 Todas las versiones relevantes del proyecto se documentan en este archivo.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionamiento `MAYOR.MENOR.FIX`.
 
+## [1.1.0] - 2026-12-01
+
+### Cambiado
+- Los pasos `Dado` (precondiciones) usan `actor.wasAbleTo(...)`; `Cuando` mantiene `attemptsTo` y `Entonces` `should(seeThat(...))` / `Ensure`. El hook `@Before` conserva `OnStage.setTheStage(new OnlineCast())`.
+- Configuración de Serenity consolidada en `src/test/resources/serenity.conf` (capturas, encoding UTF-8, Chrome y entornos); `serenity.properties` queda solo con `serenity.project.name`, porque el plugin de Gradle no muestra el nombre del proyecto en el reporte sin él.
+- Capturas de pantalla `AFTER_EACH_STEP` en lugar de `FOR_EACH_ACTION`.
+- Workflow de CI: `workflow_dispatch` con entradas `tags` (vacío = todas) y `headless` (por defecto `true`), paso "Información del ambiente", ejecución con `--no-daemon` y filtro de tags solo si se informa.
+
+### Agregado
+- Tabla "Dependencias" en el README con el propósito de cada dependencia (todas verificadas como usadas; no se eliminó ninguna) y sección de ejecución manual del workflow.
+
 ## [1.0.0] - 2026-12-01
 
 ### Agregado

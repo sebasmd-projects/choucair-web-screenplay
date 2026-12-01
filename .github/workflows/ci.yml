@@ -6,6 +6,17 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Tags de Cucumber a ejecutar (vacío = todas). Ejemplos: @smoke, @purchase, "@smoke and @cart"'
+        type: string
+        required: false
+        default: ''
+      headless:
+        description: 'Ejecutar Chrome sin interfaz gráfica'
+        type: boolean
+        required: false
+        default: true
   schedule:
     - cron: '0 11 * * *'
 
@@ -35,8 +46,24 @@ jobs:
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Información del ambiente
+        run: |
+          java -version
+          ./gradlew --version --no-daemon
+          google-chrome --version
+          uname -a
+
       - name: Ejecutar pruebas y generar reporte Serenity
-        run: ./gradlew clean test aggregate -Dheadless.mode=true
+        env:
+          TAGS: ${{ inputs.tags }}
+          HEADLESS: ${{ github.event_name == 'workflow_dispatch' && !inputs.headless && 'false' || 'true' }}
+        run: |
+          ARGS=(clean test aggregate --no-daemon "-Dheadless.mode=${HEADLESS}")
+          if [ -n "${TAGS}" ]; then
+            ARGS+=("-Dcucumber.filter.tags=${TAGS}")
+          fi
+          echo "Ejecutando: ./gradlew ${ARGS[*]}"
+          ./gradlew "${ARGS[@]}"
 
       - name: Resumen de la ejecución
         if: always()
