@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 11 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web-tests:
+    name: Pruebas web (Serenity BDD + Screenplay)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Amazon Corretto 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: corretto
+          java-version: 21
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Ejecutar pruebas y generar reporte Serenity
+        run: ./gradlew clean test aggregate -Dheadless.mode=true
+
+      - name: Resumen de la ejecución
+        if: always()
+        run: |
+          {
+            echo "## Resultado de las pruebas web"
+            echo
+            if [ -f target/site/serenity/summary.txt ]; then
+              echo '```'
+              cat target/site/serenity/summary.txt
+              echo
+              echo '```'
+            else
+              echo "No se generó el resumen de Serenity."
+            fi
+            echo
+            echo "El reporte completo está en el artefacto \`serenity-report\` (abrir \`index.html\`)."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publicar reporte Serenity
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: serenity-report
+          path: target/site/serenity
+          if-no-files-found: warn
+          retention-days: 14

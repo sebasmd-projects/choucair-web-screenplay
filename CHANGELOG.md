@@ -3,6 +3,16 @@
 Todas las versiones relevantes del proyecto se documentan en este archivo.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionamiento `MAYOR.MENOR.FIX`.
 
+## [0.5.0] - 2026-12-01
+
+### Agregado
+- Workflow `.github/workflows/ci.yml` de GitHub Actions: `push` y `pull_request` a `main`, ejecución manual y cron diario.
+- Ejecución en `ubuntu-latest` con Corretto 21, Gradle y Chrome en modo headless (`-Dheadless.mode=true`).
+- Resumen de resultados en `$GITHUB_STEP_SUMMARY` y publicación del reporte Serenity como artefacto.
+
+### Cambiado
+- La tarea `aggregate` se ejecuta siempre al finalizar `test`, también cuando hay pruebas fallidas.
+
 ## [0.4.0] - 2026-12-01
 
 ### Agregado

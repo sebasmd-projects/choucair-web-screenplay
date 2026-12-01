@@ -60,3 +60,5 @@ test {
     outputs.upToDateWhen { false }
 }
 
+// El reporte Serenity se genera siempre, incluso si hay pruebas fallidas.
+test.finalizedBy aggregate
