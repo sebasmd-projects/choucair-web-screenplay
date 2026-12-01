@@ -3,6 +3,13 @@
 Todas las versiones relevantes del proyecto se documentan en este archivo.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionamiento `MAYOR.MENOR.FIX`.
 
+## [1.0.0] - 2026-12-01
+
+### Agregado
+- `README.md` completo: descripción, stack, estructura, prerrequisitos, ejecución en Linux, macOS y Windows, tags, reportes, CI y versionamiento.
+- Configuraciones compartidas de IntelliJ en `.run/*.run.xml` (todas las pruebas, headless, por tag y `aggregate`).
+- Evidencia de ejecución de referencia en `docs/evidencias/resumen-ejecucion.txt`.
+
 ## [0.5.0] - 2026-12-01
 
 ### Agregado
