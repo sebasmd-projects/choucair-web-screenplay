@@ -1,0 +1,62 @@
+plugins {
+    id 'java'
+    id 'net.serenity-bdd.serenity-gradle-plugin' version '5.4.2'
+}
+
+group = 'co.com.choucair'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    serenityVersion = '5.4.2'
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.12.2')
+
+    testImplementation "net.serenity-bdd:serenity-core:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-cucumber:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-screenplay:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-screenplay-webdriver:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-ensure:${serenityVersion}"
+
+    testImplementation 'org.junit.platform:junit-platform-suite'
+    testImplementation 'io.cucumber:cucumber-junit-platform-engine:8.0.4'
+    testImplementation 'org.assertj:assertj-core:3.27.3'
+    testImplementation 'org.hamcrest:hamcrest:3.0'
+    testImplementation 'org.slf4j:slf4j-simple:2.0.17'
+
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// Propiedades que se reenvían desde la línea de comandos al JVM de las pruebas,
+// por ejemplo: -Dheadless.mode=true -Dcucumber.filter.tags="@smoke"
+def forwardedPrefixes = ['headless.', 'webdriver.', 'serenity.', 'cucumber.', 'environment', 'restart.browser']
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+        showStandardStreams = false
+    }
+    System.properties.each { key, value ->
+        if (forwardedPrefixes.any { key.toString().startsWith(it) }) {
+            systemProperty key.toString(), value
+        }
+    }
+    outputs.upToDateWhen { false }
+}
+

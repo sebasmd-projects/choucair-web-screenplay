@@ -1,0 +1,13 @@
+# Changelog
+
+Todas las versiones relevantes del proyecto se documentan en este archivo.
+Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionamiento `MAYOR.MENOR.FIX`.
+
+## [0.1.0] - 2026-12-01
+
+### Agregado
+- Proyecto Gradle 9.3.1 (DSL Groovy, wrapper incluido) con toolchain Java 21 (Amazon Corretto).
+- Dependencias Serenity BDD 5.4.2 (core, cucumber, screenplay, screenplay-webdriver, ensure), Cucumber, JUnit Platform Suite, AssertJ y SLF4J.
+- Configuración de Serenity (`serenity.conf`, `serenity.properties`) con Chrome y modo headless configurable.
+- Runner `CucumberTestSuite`, definición de `Cast`/`OnStage` y feature base de disponibilidad.
+- Archivos de soporte: `.gitignore`, `.gitattributes`, `.editorconfig`.
