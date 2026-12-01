@@ -3,6 +3,12 @@
 Todas las versiones relevantes del proyecto se documentan en este archivo.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionamiento `MAYOR.MENOR.FIX`.
 
+## [0.4.0] - 2026-12-01
+
+### Agregado
+- Feature `cart.feature` (`@cart`): agregar productos con contador, eliminar desde catálogo y desde carrito, carrito vacío y ordenamiento por precio (menor a mayor y mayor a menor).
+- Tasks `RemoveProductFromCart` y `SortProducts`; modelo `SortOrder`.
+
 ## [0.3.0] - 2026-12-01
 
 ### Agregado
