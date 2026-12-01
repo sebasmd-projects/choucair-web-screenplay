@@ -3,6 +3,16 @@
 Todas las versiones relevantes del proyecto se documentan en este archivo.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionamiento `MAYOR.MENOR.FIX`.
 
+## [0.2.0] - 2026-12-01
+
+### Agregado
+- Feature `authentication.feature` (`@authentication`): login exitoso, usuario bloqueado, credenciales inválidas (esquema con ejemplos) y logout.
+- Tasks `Login`, `Logout`; Questions `PageTitle`, `ErrorMessage`; UI `LoginPage`, `InventoryPage`, `HeaderMenu`.
+- Modelo `Credentials` y utilidades `Constants` / `TestData`.
+
+### Eliminado
+- Feature base de disponibilidad, reemplazada por los escenarios de autenticación.
+
 ## [0.1.0] - 2026-12-01
 
 ### Agregado

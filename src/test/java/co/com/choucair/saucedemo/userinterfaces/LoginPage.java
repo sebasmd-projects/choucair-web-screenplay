@@ -7,12 +7,12 @@ import net.serenitybdd.screenplay.targets.Target;
 @DefaultUrl("https://www.saucedemo.com")
 public class LoginPage extends PageObject {
 
-    public static final Target USERNAME = Target.the("campo usuario").located(org.openqa.selenium.By.id("user-name"));
-    public static final Target PASSWORD = Target.the("campo contraseña").located(org.openqa.selenium.By.id("password"));
-    public static final Target LOGIN_BUTTON = Target.the("botón login").located(org.openqa.selenium.By.id("login-button"));
+    public static final Target USERNAME = Target.the("campo usuario")
+            .locatedBy("#user-name");
+    public static final Target PASSWORD = Target.the("campo contraseña")
+            .locatedBy("#password");
+    public static final Target LOGIN_BUTTON = Target.the("botón login")
+            .locatedBy("#login-button");
     public static final Target ERROR_MESSAGE = Target.the("mensaje de error")
             .locatedBy("[data-test='error']");
-
-    private LoginPage() {
-    }
 }
