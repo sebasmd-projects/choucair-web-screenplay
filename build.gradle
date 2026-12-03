@@ -4,11 +4,12 @@ plugins {
 }
 
 group = 'co.com.choucair'
-version = '1.1.0'
+version = '1.2.0'
 
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(21)
+        vendor = JvmVendorSpec.AMAZON
     }
 }
 
@@ -62,3 +63,12 @@ test {
 
 // El reporte Serenity se genera siempre, incluso si hay pruebas fallidas.
 test.finalizedBy aggregate
+
+// Imprime un enlace clicable al reporte (IntelliJ abre file:/// con un clic).
+tasks.named('aggregate') {
+    doLast {
+        def report = layout.projectDirectory.file('target/site/serenity/index.html').asFile
+        println ''
+        println 'Reporte Serenity: ' + report.toURI().toString().replaceFirst('^file:/(?!/)', 'file:///')
+    }
+}

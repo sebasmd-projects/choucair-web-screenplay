@@ -3,6 +3,17 @@
 Todas las versiones relevantes del proyecto se documentan en este archivo.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionamiento `MAYOR.MENOR.FIX`.
 
+## [1.2.0] - 2026-12-03
+
+### Agregado
+- Plugin `org.gradle.toolchains.foojay-resolver-convention` 1.0.0 y toolchain Java 21 con vendor Amazon Corretto: Gradle descarga el JDK si falta.
+- Al terminar `aggregate` se imprime en consola el enlace `file:///…/target/site/serenity/index.html`.
+- Sección "Inicio rápido (3 pasos)" y solución de problemas en el README.
+
+### Cambiado
+- Configuraciones de IntelliJ en `.run/`: "▶ Ejecutar todas las pruebas" (`clean test`) como principal, más headless, @smoke, @authentication, @purchase y @cart, con nombres en español; se retiró la configuración `aggregate` por redundante.
+- Versión del proyecto 1.2.0.
+
 ## [1.1.0] - 2026-12-01
 
 ### Cambiado

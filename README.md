@@ -4,6 +4,22 @@
 
 Automatización de pruebas **web end-to-end** sobre la tienda de demostración [SauceDemo](https://www.saucedemo.com), construida con **Serenity BDD**, el patrón **Screenplay** y **Cucumber** (Gherkin en español).
 
+## Inicio rápido (3 pasos)
+
+Único requisito previo: tener **Google Chrome** instalado. No hace falta instalar Java ni Gradle.
+
+1. **Clonar**: `git clone https://github.com/sebasmd-projects/choucair-web-screenplay.git` (o, en IntelliJ, *File → New → Project from Version Control*).
+2. **Abrir en IntelliJ IDEA**: abra la carpeta, pulse *Trust project* y espere la sincronización de Gradle. El JDK Amazon Corretto 21 se descarga solo si falta (toolchain de Gradle). En *Gradle JVM* use el JDK del proyecto o el embebido de IntelliJ (17 o superior).
+3. **Ejecutar**: en el desplegable de configuraciones elija **▶ Ejecutar todas las pruebas** y pulse *Run*. Alternativas: clic derecho en `CucumberTestSuite` → *Run*, o en terminal `./gradlew clean test` (Windows: `gradlew.bat clean test`).
+
+**Reporte**: al terminar, la consola imprime `Reporte Serenity: file:///…/target/site/serenity/index.html`; en IntelliJ basta un clic sobre el enlace. También está en `target/site/serenity/index.html`.
+
+**Problemas frecuentes**
+
+- *Gradle JVM*: en *Settings → Build Tools → Gradle* elija un JDK 17+ (p. ej. *jbr-21* o Corretto 21); Gradle descarga el JDK 21 del proyecto automáticamente.
+- *Chrome*: debe estar instalado y actualizado; Selenium Manager descarga el chromedriver.
+- *Proxy corporativo*: configure `systemProp.https.proxyHost`/`systemProp.https.proxyPort` en `~/.gradle/gradle.properties` (el proyecto no los fija) o instale Corretto 21 manualmente.
+
 ## Flujos automatizados
 
 | Feature | Tag | Cobertura |
@@ -85,7 +101,7 @@ choucair-web-screenplay/
 
 ## Prerrequisitos
 
-- **Amazon Corretto 21** (JDK) y `JAVA_HOME` apuntando a él.
+- **JDK**: no es obligatorio instalarlo; Gradle descarga **Amazon Corretto 21** automáticamente (plugin `foojay-resolver-convention`) si no lo encuentra. Se requiere acceso a `api.foojay.io` y `corretto.aws`; sin red, instale Corretto 21 manualmente.
 - **Git**.
 - **IntelliJ IDEA** (Community o Ultimate) con los plugins de Gradle y Cucumber for Java (opcional para resaltar Gherkin).
 - **Google Chrome** instalado (Selenium Manager descarga el chromedriver correspondiente).
@@ -97,23 +113,23 @@ No es necesario instalar Gradle: se usa el wrapper (`gradlew`).
 
 1. `git clone https://github.com/sebasmd-projects/choucair-web-screenplay.git`
 2. En IntelliJ: **File > Open** y seleccionar la carpeta del proyecto (o el archivo `build.gradle`) y confirmar **Open as Project**.
-3. En **Settings > Build, Execution, Deployment > Build Tools > Gradle** verificar que *Gradle JVM* sea Corretto 21.
-4. Esperar la sincronización de Gradle. Las configuraciones de ejecución de `.run/` aparecen en el selector superior (todas las pruebas, headless, por tag y generación del reporte).
+3. En **Settings > Build, Execution, Deployment > Build Tools > Gradle** verificar que *Gradle JVM* sea un JDK 17 o superior (el del proyecto o el embebido de IntelliJ).
+4. Esperar la sincronización de Gradle. Las configuraciones de ejecución de `.run/` aparecen en el selector superior (**▶ Ejecutar todas las pruebas**, headless y por tag: @smoke, @authentication, @purchase, @cart).
 
 ## Ejecución
 
 ### Linux y macOS
 
 ```bash
-./gradlew clean test aggregate                          # navegador visible (headless desactivado por defecto)
-./gradlew clean test aggregate -Dheadless.mode=true     # sin interfaz gráfica (CI)
+./gradlew clean test                          # navegador visible (headless desactivado por defecto)
+./gradlew clean test -Dheadless.mode=true     # sin interfaz gráfica (CI)
 ```
 
 ### Windows (PowerShell o CMD)
 
 ```powershell
-.\gradlew.bat clean test aggregate
-.\gradlew.bat clean test aggregate -Dheadless.mode=true
+.\gradlew.bat clean test
+.\gradlew.bat clean test -Dheadless.mode=true
 ```
 
 ### Ejecución por tags
@@ -121,12 +137,12 @@ No es necesario instalar Gradle: se usa el wrapper (`gradlew`).
 El filtro usa expresiones de tags de Cucumber mediante `-Dcucumber.filter.tags`:
 
 ```bash
-./gradlew clean test aggregate -Dcucumber.filter.tags="@smoke"
-./gradlew clean test aggregate -Dcucumber.filter.tags="@authentication"
-./gradlew clean test aggregate -Dcucumber.filter.tags="@purchase"
-./gradlew clean test aggregate -Dcucumber.filter.tags="@cart"
-./gradlew clean test aggregate -Dcucumber.filter.tags="@smoke and @cart"
-./gradlew clean test aggregate -Dcucumber.filter.tags="not @smoke"
+./gradlew clean test -Dcucumber.filter.tags="@smoke"
+./gradlew clean test -Dcucumber.filter.tags="@authentication"
+./gradlew clean test -Dcucumber.filter.tags="@purchase"
+./gradlew clean test -Dcucumber.filter.tags="@cart"
+./gradlew clean test -Dcucumber.filter.tags="@smoke and @cart"
+./gradlew clean test -Dcucumber.filter.tags="not @smoke"
 ```
 
 En Windows PowerShell conviene escribir el argumento entre comillas simples: `'-Dcucumber.filter.tags=@smoke'`.
@@ -146,7 +162,7 @@ Toda la configuración está en `src/test/resources/serenity.conf` (`serenity.ta
 
 ## Reportes
 
-`./gradlew clean test aggregate` genera el reporte de Serenity en:
+`./gradlew clean test` genera el reporte de Serenity en:
 
 ```
 target/site/serenity/index.html
@@ -154,7 +170,7 @@ target/site/serenity/index.html
 
 Ábralo con cualquier navegador. Incluye resultados por feature, escenario y paso, capturas de pantalla y el resumen de cobertura funcional. El archivo `target/site/serenity/summary.txt` contiene el conteo de escenarios; una ejecución de referencia se conserva en `docs/evidencias/resumen-ejecucion.txt`.
 
-La tarea `aggregate` se ejecuta siempre después de `test`, incluso si algún escenario falla.
+La tarea `aggregate` se ejecuta siempre después de `test`, incluso si algún escenario falla, y al terminar imprime en consola el enlace `file:///…/target/site/serenity/index.html`.
 
 ## Integración continua
 
@@ -203,6 +219,7 @@ y un tag anotado `vMAYOR.MENOR.FIX`. El detalle de cada versión está en [CHANG
 | 0.5.0 | Integración continua: workflow de GitHub Actions |
 | 1.0.0 | Entrega: README, configuraciones IntelliJ y evidencias |
 | 1.1.0 | Buenas prácticas: precondiciones `wasAbleTo`, dependencias documentadas, configuración única y pipeline parametrizado |
+| 1.2.0 | Inicio rápido: JDK automático, configuraciones de IntelliJ y enlace al reporte |
 
 ## Solución de problemas
 

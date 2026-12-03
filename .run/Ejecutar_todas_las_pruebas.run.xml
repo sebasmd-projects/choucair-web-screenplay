@@ -1,10 +1,10 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="Pruebas @authentication" type="GradleRunConfiguration" factoryName="Gradle">
+  <configuration default="false" name="▶ Ejecutar todas las pruebas" type="GradleRunConfiguration" factoryName="Gradle">
     <ExternalSystemSettings>
       <option name="executionName" />
       <option name="externalProjectPath" value="$PROJECT_DIR$" />
       <option name="externalSystemIdString" value="GRADLE" />
-      <option name="scriptParameters" value="-Dheadless.mode=false -Dcucumber.filter.tags=@authentication" />
+      <option name="scriptParameters" value="-Dheadless.mode=false" />
       <option name="taskDescriptions">
         <list />
       </option>
@@ -12,7 +12,6 @@
         <list>
           <option value="clean" />
           <option value="test" />
-          <option value="aggregate" />
         </list>
       </option>
       <option name="vmOptions" />
